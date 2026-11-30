@@ -1,6 +1,6 @@
 # kora_mining agent guide
 
-`kora_mining` is a Kora mining and smelting job: players buy pickaxes, mine rock props for items and Mining XP, and smelt ore at stations for Smelting XP. All content (rocks, vendor, blips, recipes, stations) is database-driven and edited in game through the admin Mining Creator (`/miningCreator`). Layout: `fxmanifest.lua`, `shared/config.lua` (`MiningConfig`), `server/` (`schema.lua` tables and seeds, `util.lua`, `main.lua` rocks and mining, `pickaxe_shop.lua`, `blips.lua`, `smelting.lua`), `client/` (`rockspawns.lua`, `pickaxe_shop.lua`, `smelting.lua`, `blip.lua`, `creator.lua`), `images/` (item icons), `test/schema.lua` (offline schema test) and `tests/` (kora_qa feature files).
+`kora_mining` is a Kora mining and smelting job: players buy pickaxes, mine rock props for items and Mining XP, and smelt ore at stations for Smelting XP. All content (rocks, vendor, blips, recipes, stations) is database-driven and edited in game through the admin Mining Creator (`/miningCreator`). Layout: `fxmanifest.lua`, `shared/config.lua` (`MiningConfig`), `server/` (`schema.lua` tables and seeds, `util.lua`, `main.lua` rocks and mining, `pickaxe_shop.lua`, `blips.lua`, `smelting.lua`), `client/` (`rockspawns.lua`, `pickaxe_shop.lua`, `smelting.lua`, `blip.lua`, `creator.lua`), `images/` (item icons), `.workspace/test/schema.lua` (offline schema test) and `tests/` (kora_qa feature files).
 
 ## Documentation
 
@@ -12,7 +12,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 

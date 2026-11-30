@@ -19,4 +19,4 @@ Each table has a seed with `once = true`: the starter rows are inserted only the
 
 Mining and Smelting XP are not stored here; they are handled by `kora_skills`. Cash and items are handled by `kora_core` and `kora_inventory`.
 
-`test/schema.lua` is an offline Lua test of the seed tables (row counts, collation, key, no migrations). Run it from the repository root with `lua test/schema.lua`.
+`.workspace/test/schema.lua` is an offline Lua test of the seed tables (row counts, collation, key, no migrations). Run it from the repository root with `lua .workspace/test/schema.lua`.
