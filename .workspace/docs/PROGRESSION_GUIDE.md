@@ -1,3 +1,8 @@
+---
+title: Mining progression guide
+sidebar_position: 91
+---
+
 # Mining progression guide
 
 This is a faster-paced recommendation for the 20 rock models listed in `client/creator.lua`. It keeps recognizable OSRS unlock points for the low and mid tiers, but moves advanced resources to level 50 or above and raises early XP. OSRS reference rewards include copper/tin at level 1 for 17.5 XP, iron at 15 for 35 XP, silver at 20 for 40 XP, coal at 30 for 50 XP, gold at 40 for 65 XP, mithril at 55 for 80 XP, adamantite at 70 for 95 XP, runite at 85 for 125 XP, and amethyst at 92 for 240 XP. ([OSRS Mining experience table](https://oldschool.runescape.wiki/w/Mining/Experience_table), [OSRS Mining training](https://oldschool.runescape.wiki/w/Pay-to-play_Mining_training))

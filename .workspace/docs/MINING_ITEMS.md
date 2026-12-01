@@ -1,3 +1,8 @@
+---
+title: Mining item definitions
+sidebar_position: 90
+---
+
 # Mining item definitions and images
 
 This list covers every item referenced by the starter content in `kora_mining/server/schema.lua` and the pickaxe catalog in `kora_mining/shared/config.lua`.
