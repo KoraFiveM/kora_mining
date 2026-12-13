@@ -1,5 +1,4 @@
 -- Map blips drawn from the database (kora_mining_blips), edited in the Mining Creator.
---
 -- Blips are created through kora_lib's exports, so they belong to kora_lib: they
 -- are gone after kora_lib restarts, and creating them fails while kora_lib's client
 -- side is not up yet. syncBlips is retried until every blip exists and runs again
@@ -13,7 +12,9 @@ local syncing, resync = false, false
 
 local function removeAll()
     for id, handle in pairs(handles) do
-        if handle and DoesBlipExist(handle) then pcall(Kora.blips.remove, handle) end
+        if handle and DoesBlipExist(handle) then
+            pcall(Kora.blips.remove, handle)
+        end
         handles[id] = nil
     end
 end
@@ -60,13 +61,19 @@ local function syncBlips(list, fresh)
     CreateThread(function()
         repeat
             resync = false
-            if fresh then removeAll() end
+            if fresh then
+                removeAll()
+            end
             fresh = false
             local err
             for attempt = 1, RETRY_ATTEMPTS do
                 err = createMissing()
-                if not err or resync then break end
-                if attempt < RETRY_ATTEMPTS then Wait(RETRY_DELAY_MS) end
+                if not err or resync then
+                    break
+                end
+                if attempt < RETRY_ATTEMPTS then
+                    Wait(RETRY_DELAY_MS)
+                end
             end
             if err and not resync then
                 Kora.logging.error('blips.create_failed', 'Map blip was not created', { error = tostring(err) })
@@ -78,7 +85,9 @@ local function syncBlips(list, fresh)
 end
 
 RegisterNetEvent('kora_mining:blips:reload', function(list)
-    if type(list) == 'table' then syncBlips(list) end
+    if type(list) == 'table' then
+        syncBlips(list)
+    end
 end)
 
 CreateThread(function()
@@ -93,9 +102,13 @@ end)
 AddEventHandler('onClientResourceStart', function(resource)
     -- A real kora_lib restart removed our blips; createMissing sees they no longer
     -- exist and recreates only those. A late start event with blips intact is a no-op.
-    if resource == 'kora_lib' then syncBlips() end
+    if resource == 'kora_lib' then
+        syncBlips()
+    end
 end)
 
 AddEventHandler('onResourceStop', function(resource)
-    if resource == GetCurrentResourceName() then removeAll() end
+    if resource == GetCurrentResourceName() then
+        removeAll()
+    end
 end)

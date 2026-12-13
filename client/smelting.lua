@@ -33,7 +33,9 @@ end
 
 local function createTargetObject(model, coords, options)
     local entity = Kora.entities.create(model, coords, { freeze = true, invincible = true })
-    if not entity then return nil end
+    if not entity then
+        return nil
+    end
 
     SetEntityHeading(entity, coords.w or 0.0)
     exports.kora_target:addEntity(entity, options)
@@ -77,7 +79,9 @@ local function buildRecipeCards(recipes)
 
         for _, ingredient in ipairs(recipe.inputs) do
             ingredientLabels[#ingredientLabels + 1] = Kora.lang('Ui.dx_s', ingredient.amount, ingredient.label)
-            if not ingredient.has then canSmelt = false end
+            if not ingredient.has then
+                canSmelt = false
+            end
         end
 
         local card = {
@@ -93,9 +97,16 @@ local function buildRecipeCards(recipes)
                     tone = recipe.locked and 'destructive' or nil,
                 },
             },
-            actions = canSmelt and {
-                { id = 'smelt:' .. recipe.id, label = Kora.lang('Ui.smelt'), icon = 'Flame', variant = 'primary' },
-            } or {},
+            actions = canSmelt
+                    and {
+                        {
+                            id = 'smelt:' .. recipe.id,
+                            label = Kora.lang('Ui.smelt'),
+                            icon = 'Flame',
+                            variant = 'primary',
+                        },
+                    }
+                or {},
         }
 
         local categoryRecipes = recipesByCategory[recipe.category] or recipesByCategory.materials
@@ -119,7 +130,9 @@ local function buildRecipeCards(recipes)
 end
 
 local function openSmeltingMenu(stationId, locationIndex)
-    if isSmelting then return end
+    if isSmelting then
+        return
+    end
 
     local recipes, err = Kora.callback.trigger('kora_mining:smelting:menu', stationId, locationIndex)
     if not recipes then
@@ -146,14 +159,12 @@ local function openSmeltingMenu(stationId, locationIndex)
         })
 
         Kora.nui.openApp(APP_ID, { viewId = 'recipes' })
-        if not selectedRecipe then break end
+        if not selectedRecipe then
+            break
+        end
 
-        local started, startError = Kora.callback.trigger(
-            'kora_mining:smelting:begin',
-            stationId,
-            locationIndex,
-            selectedRecipe
-        )
+        local started, startError =
+            Kora.callback.trigger('kora_mining:smelting:begin', stationId, locationIndex, selectedRecipe)
 
         if not started then
             notify(startError)
@@ -173,12 +184,18 @@ local function openSmeltingMenu(stationId, locationIndex)
             if not completed then
                 TriggerServerEvent('kora_mining:smelting:cancel')
                 isSmelting = false
-                Kora.notify.send({ title = Kora.lang('Creator.smelting'), message = Kora.lang('Notify.smelting_cancelled_your_materials_were'), type = 'info' })
+                Kora.notify.send({
+                    title = Kora.lang('Creator.smelting'),
+                    message = Kora.lang('Notify.smelting_cancelled_your_materials_were'),
+                    type = 'info',
+                })
                 -- The player chose to stop: do not reopen the menu at them.
                 break
             else
                 local success, finishError = Kora.callback.trigger('kora_mining:smelting:finish')
-                if not success then notify(finishError) end
+                if not success then
+                    notify(finishError)
+                end
             end
 
             isSmelting = false
@@ -209,7 +226,9 @@ Kora.nui.registerApp({
     },
     onAction = function(action)
         local recipeId = action:match('^smelt:(.+)$')
-        if not recipeId then return {} end
+        if not recipeId then
+            return {}
+        end
 
         selectedRecipe = recipeId
         return { close = true }
@@ -220,7 +239,9 @@ local function buildStation(stationId, station)
     clearStation(stationId)
     stations[stationId] = station
 
-    if type(station) ~= 'table' or type(station.locations) ~= 'table' then return end
+    if type(station) ~= 'table' or type(station.locations) ~= 'table' then
+        return
+    end
 
     local built = { zones = {}, objects = {} }
     builtStations[stationId] = built
@@ -242,15 +263,16 @@ local function buildStation(stationId, station)
             }
 
             if location.object then
-                local entity = createTargetObject(
-                    location.object,
-                    vector4(coords.x, coords.y, coords.z, coords.w or 0.0),
-                    options
-                )
-                if entity then built.objects[#built.objects + 1] = entity end
+                local entity =
+                    createTargetObject(location.object, vector4(coords.x, coords.y, coords.z, coords.w or 0.0), options)
+                if entity then
+                    built.objects[#built.objects + 1] = entity
+                end
             else
                 local zone = createTargetZone(vector3(coords.x, coords.y, coords.z), options)
-                if zone then built.zones[#built.zones + 1] = zone end
+                if zone then
+                    built.zones[#built.zones + 1] = zone
+                end
             end
         end
     end
@@ -273,7 +295,9 @@ CreateThread(function()
 end)
 
 AddEventHandler('onResourceStop', function(resource)
-    if resource ~= GetCurrentResourceName() then return end
+    if resource ~= GetCurrentResourceName() then
+        return
+    end
 
     local stationIds = {}
     for stationId in pairs(builtStations) do
