@@ -39,8 +39,9 @@ local function buildNavigation(items)
                     icon = pickaxe.owned and 'Check' or 'ShoppingCart',
                     variant = 'primary',
                     disabled = pickaxe.owned or not pickaxe.unlocked,
-                    confirm = not pickaxe.owned and pickaxe.unlocked
-                        and Kora.lang('Ui.buy_s_for_s_cash', pickaxeLabel, formatMoney(pickaxe.price))
+                    confirm = not pickaxe.owned
+                            and pickaxe.unlocked
+                            and Kora.lang('Ui.buy_s_for_s_cash', pickaxeLabel, formatMoney(pickaxe.price))
                         or nil,
                 },
             },
@@ -92,7 +93,9 @@ local function openShop()
         navigation = buildNavigation(catalog),
         onAction = function(action)
             local item = action:match('^pickaxe:buy:(.+)$')
-            if not item then return {} end
+            if not item then
+                return {}
+            end
 
             local updated, purchaseError = Kora.callback.trigger('kora_mining:pickaxeShop:buy', item)
             if not updated then

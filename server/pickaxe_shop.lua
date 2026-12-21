@@ -19,7 +19,9 @@ local function fail(message)
 end
 
 local isAdmin = MiningUtil.isAdmin
-local function decode(raw) return MiningUtil.decodeJson(raw, {}) end
+local function decode(raw)
+    return MiningUtil.decodeJson(raw, {})
+end
 
 local function publishShop()
     GlobalState.koraMiningPickaxeShop = shopConfig
@@ -31,7 +33,9 @@ local function getMiningLevel(source)
         return exports.kora_skills:getRep(source, 'mining')
     end)
 
-    if not ok or type(skill) ~= 'table' then return 0 end
+    if not ok or type(skill) ~= 'table' then
+        return 0
+    end
     return tonumber(skill.level) or 0
 end
 
@@ -42,7 +46,9 @@ end
 local function isAtVendor(source)
     local found = Kora.distance.playerNearAny(source, shopConfig.locations, {
         radius = 5.0,
-        coordsOf = function(location) return location.coords or location end,
+        coordsOf = function(location)
+            return location.coords or location
+        end,
     })
     return found
 end
@@ -87,17 +93,17 @@ local function saveShop()
         'INSERT INTO `kora_mining_pickaxe_shop` (`id`, `data`) VALUES (?, ?) ON DUPLICATE KEY UPDATE `data`=VALUES(`data`)',
         { 'main', json.encode(shopConfig) }
     )
-    if not ok then return false, err end
+    if not ok then
+        return false, err
+    end
 
     publishShop()
     return true
 end
 
 local function loadShop()
-    local rows = Kora.sql.query(
-        'SELECT `data` FROM `kora_mining_pickaxe_shop` WHERE `id` = ? LIMIT 1',
-        { 'main' }
-    ) or {}
+    local rows = Kora.sql.query('SELECT `data` FROM `kora_mining_pickaxe_shop` WHERE `id` = ? LIMIT 1', { 'main' })
+        or {}
 
     if not rows[1] then
         shopReady = true
@@ -151,7 +157,9 @@ local function loadShop()
 end
 
 CreateThread(function()
-    if not KoraMining.schemaReady() then return end
+    if not KoraMining.schemaReady() then
+        return
+    end
     loadShop()
 end)
 
@@ -207,15 +215,13 @@ Kora.callback.register('kora_mining:pickaxeShop:buy', function(source, itemName)
 
     local added, addError = exports.kora_inventory:addItem(source, pickaxe.item, 1)
     if not added then
-        local refunded, refundError = exports.kora_core:addMoney(
-            source,
-            'cash',
-            price,
-            'mining-pickaxe-refund',
-            true
-        )
+        local refunded, refundError = exports.kora_core:addMoney(source, 'cash', price, 'mining-pickaxe-refund', true)
         if not refunded then
-            Kora.logging.error('pickaxe_shop.refund_failed', 'Pickaxe refund failed', { playerId = source, error = tostring(refundError) })
+            Kora.logging.error(
+                'pickaxe_shop.refund_failed',
+                'Pickaxe refund failed',
+                { playerId = source, error = tostring(refundError) }
+            )
         end
 
         return finishPurchase(false, addError or Kora.lang('Error.inventory_full_purchase_refunded'))
@@ -225,15 +231,23 @@ Kora.callback.register('kora_mining:pickaxeShop:buy', function(source, itemName)
 end)
 
 Kora.callback.register('kora_mining:pickaxeShop:creator:get', function(source)
-    if not isAdmin(source) then return fail(Kora.lang('Error.admin_permission_required')) end
-    if not shopReady then return fail(Kora.lang('Error.pickaxe_shop_is_still_loading')) end
+    if not isAdmin(source) then
+        return fail(Kora.lang('Error.admin_permission_required'))
+    end
+    if not shopReady then
+        return fail(Kora.lang('Error.pickaxe_shop_is_still_loading'))
+    end
 
     return shopConfig
 end)
 
 Kora.callback.register('kora_mining:pickaxeShop:creator:save', function(source, model, locations)
-    if not isAdmin(source) then return fail(Kora.lang('Error.admin_permission_required')) end
-    if not shopReady then return fail(Kora.lang('Error.pickaxe_shop_is_still_loading')) end
+    if not isAdmin(source) then
+        return fail(Kora.lang('Error.admin_permission_required'))
+    end
+    if not shopReady then
+        return fail(Kora.lang('Error.pickaxe_shop_is_still_loading'))
+    end
     if type(model) ~= 'string' or #model > 64 or not model:match('^[%w_%-]+$') then
         return fail(Kora.lang('Error.enter_a_valid_ped_model'))
     end
@@ -273,8 +287,12 @@ Kora.callback.register('kora_mining:pickaxeShop:creator:save', function(source, 
 end)
 
 Kora.callback.register('kora_mining:pickaxeShop:creator:price', function(source, itemName, rawPrice)
-    if not isAdmin(source) then return fail(Kora.lang('Error.admin_permission_required')) end
-    if not shopReady then return fail(Kora.lang('Error.pickaxe_shop_is_still_loading')) end
+    if not isAdmin(source) then
+        return fail(Kora.lang('Error.admin_permission_required'))
+    end
+    if not shopReady then
+        return fail(Kora.lang('Error.pickaxe_shop_is_still_loading'))
+    end
 
     local pickaxe
     for _, entry in ipairs(PICKAXES_FOR_SALE) do
@@ -285,7 +303,9 @@ Kora.callback.register('kora_mining:pickaxeShop:creator:price', function(source,
     end
 
     local price = tonumber(rawPrice)
-    if not pickaxe then return fail(Kora.lang('Error.unknown_pickaxe')) end
+    if not pickaxe then
+        return fail(Kora.lang('Error.unknown_pickaxe'))
+    end
     if not price or price % 1 ~= 0 or price < 0 or price > 100000000 then
         return fail(Kora.lang('Error.price_must_be_a_whole'))
     end
